@@ -109,10 +109,9 @@ const formatearFechaUnix = (timestampSegundos) => {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
-        timeZone: 'UTC'
+        timeZone: 'America/Lima'
     }).format(fecha);
 };
-
 // Fecha de hoy en formato largo español
 const getFechaHoy = () => {
     return new Intl.DateTimeFormat('es-PE', {
@@ -306,7 +305,9 @@ app.post('/buscar', async (req, res) => {
             throw new Error('No se encontró ningún curso con ese ID en Moodle');
         }
         const curso = cursos[0];
-
+        console.log('enddate:', curso.enddate, new Date(curso.enddate * 1000).toISOString());
+        console.log('fin formateada:', formatearFechaUnix(curso.enddate));
+        
         // 2) Extraer Horas Cronológicas desde customfields (shortname: "hours")
         let hCronologicas = 0;
         if (Array.isArray(curso.customfields)) {

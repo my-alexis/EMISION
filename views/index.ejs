@@ -437,6 +437,18 @@
                                         </label>
                                     </div>
                                 </div>
+
+                            <div class="col-12 mt-3" id="seccionTipoFormacion">
+                                <label for="tipoFormacion" class="form-label fw-semibold">Texto previo al nombre del curso</label>
+                                <select class="form-select" id="tipoFormacion">
+                                    <option value="el curso de">Curso</option>
+                                    <option value="el programa de">Programa</option>
+                                    <option value="el taller de">Taller</option>
+                                    <option value="Programa de especialización:">Programa de especialización</option>
+                                    <option value="">Sin texto adicional</option>
+                                </select>
+                                <small class="text-muted">Selecciona “Sin texto adicional” si el tipo ya aparece en el nombre del curso.</small>
+                            </div>
                                 <div id="notaConstancia" class="alert alert-warning mt-3 mb-0 py-2 d-none small">
                                     <i class="bi bi-info-circle me-1"></i>
                                     La <strong>Constancia</strong> usa el instructor registrado en texto (sin imagen de
@@ -696,6 +708,16 @@
                                     <input type="radio" class="btn-check" name="manTipoDoc" id="manTipoCartaITIL" value="cartaitil" onchange="manToggleTipo()">
                                     <label class="btn btn-outline-success px-4" for="manTipoCartaITIL"><i class="bi bi-patch-check-fill me-2"></i>Carta ITIL</label>
                                 </div>
+                            </div>
+                            <div class="mt-3">
+                                <label for="manTipoFormacion" class="form-label fw-semibold">Texto previo al nombre del curso</label>
+                                <select class="form-select" id="manTipoFormacion">
+                                    <option value="el curso de">Curso</option>
+                                    <option value="el programa de">Programa</option>
+                                    <option value="el taller de">Taller</option>
+                                    <option value="Programa de especialización:">Programa de especialización</option>
+                                    <option value="">Sin texto adicional</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -1009,6 +1031,7 @@
             const payload = {
                 ...datos,
                 nota: notaAEnviar,
+                tipoFormacion: document.getElementById('tipoFormacion').value,
                 creditos: getCreditosSeleccionados(),
                 tipoHoras: getTipoHorasLabel(),
                 firmaManual: firmaAEnviar,
@@ -1404,7 +1427,8 @@
             if (!curso) { mostrarToast('Escribe el nombre del curso', 'warning'); return null; }
             if (!docente) { mostrarToast('Escribe el nombre del docente', 'warning'); return null; }
 
-            return { curso, docente, creditos, tipoHoras, inicio, fin, tipo, incluirQR, fechaEmision };
+            const tipoFormacion = document.getElementById('manTipoFormacion').value;
+            return { curso, docente, creditos, tipoHoras, inicio, fin, tipo, incluirQR, fechaEmision, tipoFormacion };
         }
 
         async function manGetFirmaBase64() {
@@ -1443,6 +1467,7 @@
                         inicio: base.inicio,
                         fin: base.fin,
                         creditos: base.creditos,
+                        tipoFormacion: base.tipoFormacion,
                         tipoHoras: base.tipoHoras,
                         firmaManual,
                         incluirQR: base.incluirQR,
@@ -1495,6 +1520,7 @@
                             inicio: base.inicio,
                             fin: base.fin,
                             creditos: base.creditos,
+                            tipoFormacion: base.tipoFormacion,
                             tipoHoras: base.tipoHoras,
                             firmaManual,
                             incluirQR: base.incluirQR,

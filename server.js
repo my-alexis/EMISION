@@ -144,6 +144,7 @@ function renderizarCertificado(app, datos) {
         app.render('certificado', {
             nombreAlumno: datos.nombre,
             nombreCurso: datos.curso,
+            tipoFormacion: datos.tipoFormacion || '',
             creditos: datos.creditos,
             tipoHoras: datos.tipoHoras || 'académicas',
             inicio: datos.inicio,
@@ -431,6 +432,7 @@ app.post('/api/generar-lote', async (req, res) => {
                 inicio: fechaInicio,
                 fin: fechaFin,
                 creditos,
+                tipoFormacion: req.body.tipoFormacion || '',
                 firmaManual: esConstancia ? "" : firmaManual,
                 incluirQR: incluirQR,
                 nota: alumno.nota || ""

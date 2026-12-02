@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
         @page {
             size: A4 portrait;
             margin: 0;
@@ -24,7 +26,7 @@
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
             background-color: #ffffff;
             color: #222;
         }
@@ -56,7 +58,7 @@
             text-align: center;
             font-size: 22px;
             font-weight: 900;
-            font-family: 'Tahoma', sans-serif;
+            font-family: 'Poppins', sans-serif;
             letter-spacing: 2px;
             color: #1a1a1a;
             margin-bottom: 40px;
@@ -66,7 +68,7 @@
         .cuerpo {
             font-size: 13.5px;
             line-height: 1.7;
-            font-family: 'Tahoma', sans-serif;
+            font-family: 'Poppins', sans-serif;
             color: #222;
             text-align: justify;
             margin-bottom: 10px;
@@ -76,7 +78,7 @@
             display: block;
             text-align: center;
             font-size: 26px;
-            font-family: 'Tahoma', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-weight: 900;
             color: #1a1a1a;
             margin: 18px 0 18px 0;
@@ -86,10 +88,17 @@
 
         .fecha-emision {
             font-size: 13.5px;
-            font-family: 'Tahoma', sans-serif;
+            font-family: 'Poppins', sans-serif;
             color: #222;
             margin-top: 20px;
             margin-bottom: 0;
+        }
+
+        .location-date {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13.5px;
+            color: #222;
+            margin-top: 20px;
         }
 
         /* ── SECCIÓN DE FIRMAS ── */
@@ -190,7 +199,8 @@
             </span>
             <br>
             <div class="cuerpo">
-                Ha completado el curso <strong>"<%= nombreCurso %>"</strong> llevado a cabo desde el
+                Ha completado <%= (typeof tipoFormacion !== 'undefined' && tipoFormacion) ? tipoFormacion : 'el curso de' %>
+                <strong>"<%= nombreCurso %>"</strong> llevado a cabo desde el
                 <strong>
                     <%= inicio %>
                 </strong> al <strong>

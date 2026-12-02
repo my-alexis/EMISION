@@ -188,6 +188,7 @@ function renderizarConstancia(app, datos) {
             nombreCurso: datos.curso,
             creditos: datos.creditos,
             tipoHoras: datos.tipoHoras || 'académicas',
+            tipoFormacion: datos.tipoFormacion || 'el curso de',
             inicio: datos.inicio,
             fin: datos.fin,
             nombreDocente: toTitleCase(datos.docente),
